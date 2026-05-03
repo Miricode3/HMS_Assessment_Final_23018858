@@ -1,0 +1,80 @@
+\doxysection{Core/\+\+Src/\+\+Serial\+IO/\+serialio.c File Reference}
+\hypertarget{serialio_8c}{}\label{serialio_8c}\index{Core/Src/SerialIO/serialio.c@{Core/Src/SerialIO/serialio.c}}
+
+
+:\+configuring the terminal and serial to printf on the screen  
+
+
+{\ttfamily \+\#include "{}serialio.\+h"{}}\newline
+{\ttfamily \+\#include $<$stdio.\+h$>$}\newline
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{serialio_8c_a625fbf754850a9e547a00def6c9b8658}{init\+\_\+serial\+\_\+io}} (void)
+\begin{DoxyCompactList}\small\item\em Configures USART6 and redirects stdout to UART. \end{DoxyCompactList}\item 
+\Hypertarget{serialio_8c_abc513dd972081ae765b6949a62872eb7}\label{serialio_8c_abc513dd972081ae765b6949a62872eb7} 
+int {\bfseries \+\_\+\+\_\+io\+\_\+putchar} (int ch)
+\begin{DoxyCompactList}\small\item\em Retargets the C library printf function to the USART. \end{DoxyCompactList}\item 
+uint8\+\_\+t \doxymbox{\hyperlink{serialio_8c_a9ed48d199d238cfc4f0779ca8eb9725e}{Serial\+IO\+\_\+\+Receive\+\_\+\+Command}} (void)
+\begin{DoxyCompactList}\small\item\em Non-\/blocking check for received UART data. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{serialio_8c_a38905dda1d2fbff006c69db48eddba9d}\label{serialio_8c_a38905dda1d2fbff006c69db48eddba9d} 
+UART\+\_\+\+Handle\+Type\+Def {\bfseries huart6}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+:\+configuring the terminal and serial to printf on the screen 
+
+\begin{DoxyAuthor}{Author}
+:\+ Miriam Ahiaga Johnson 
+\end{DoxyAuthor}
+\begin{DoxyVersion}{Version}
+:\+ 10.\+0 
+\end{DoxyVersion}
+\begin{DoxyDate}{Date}
+:\+ 1st May 2026 
+\end{DoxyDate}
+\begin{DoxyAttention}{Attention}
+
+\end{DoxyAttention}
+Copyright (c) 2026 University of Staffordshire All rights reserved.
+
+This software is licensed under terms that can be found in the LICENSE file in the root directory of this software component. If no LICENSE file comes with this software, it is provided AS-\/\+IS.
+
+Hardware, Microcontrollers and Sensors (COMP50069) 
+
+\label{serialio_8c_doc-func-members}
+\Hypertarget{serialio_8c_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{serialio_8c_a625fbf754850a9e547a00def6c9b8658}\index{serialio.c@{serialio.c}!init\_serial\_io@{init\_serial\_io}}
+\index{init\_serial\_io@{init\_serial\_io}!serialio.c@{serialio.c}}
+\doxysubsubsection{\texorpdfstring{init\_serial\_io()}{init\_serial\_io()}}
+{\footnotesize\ttfamily \label{serialio_8c_a625fbf754850a9e547a00def6c9b8658} 
+void init\+\_\+serial\+\_\+io (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Configures USART6 and redirects stdout to UART. 
+
+Initializes USART6 for terminal communication at 115200 baud.
+
+Configures USART6 and redirects stdout to UART. \Hypertarget{serialio_8c_a9ed48d199d238cfc4f0779ca8eb9725e}\index{serialio.c@{serialio.c}!SerialIO\_Receive\_Command@{SerialIO\_Receive\_Command}}
+\index{SerialIO\_Receive\_Command@{SerialIO\_Receive\_Command}!serialio.c@{serialio.c}}
+\doxysubsubsection{\texorpdfstring{SerialIO\_Receive\_Command()}{SerialIO\_Receive\_Command()}}
+{\footnotesize\ttfamily \label{serialio_8c_a9ed48d199d238cfc4f0779ca8eb9725e} 
+uint8\+\_\+t Serial\+IO\+\_\+\+Receive\+\_\+\+Command (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Non-\/blocking check for received UART data. 
+
+Checks if a character has been received in the UART buffer.
+
+Non-\/blocking check for received UART data.
+
+\begin{DoxyReturn}{Returns}
+The received character, or 0 if no data is available. 
+\end{DoxyReturn}

@@ -1,0 +1,234 @@
+\doxysection{Core/\+\+Src/\+main.c File Reference}
+\hypertarget{main_8c}{}\label{main_8c}\index{Core/Src/main.c@{Core/Src/main.c}}
+
+
+:\+An attempt of my blinds system  
+
+
+{\ttfamily \+\#include "{}Serial\+IO/\+serialio.\+h"{}}\newline
+{\ttfamily \+\#include $<$stdio.\+h$>$}\newline
+{\ttfamily \+\#include $<$stdint.\+h$>$}\newline
+{\ttfamily \+\#include $<$stdlib.\+h$>$}\newline
+{\ttfamily \+\#include $<$math.\+h$>$}\newline
+{\ttfamily \+\#include "{}main.\+h"{}}\newline
+{\ttfamily \+\#include "{}stm32f4xx\+\_\+hal.\+h"{}}\newline
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{main_8c_a8131714b6d25634105b1122f222dca26}\label{main_8c_a8131714b6d25634105b1122f222dca26} 
+\+\#define {\bfseries GREEN\+\_\+\+LED\+\_\+\+PIN}~GPIO\+\_\+\+PIN\+\_\+12
+\item 
+\Hypertarget{main_8c_a8994f561ff4ef5ca2c251ce3bd729673}\label{main_8c_a8994f561ff4ef5ca2c251ce3bd729673} 
+\+\#define {\bfseries ORANGE\+\_\+\+LED\+\_\+\+PIN}~GPIO\+\_\+\+PIN\+\_\+13
+\item 
+\Hypertarget{main_8c_ab16f55d54417647f44dca8b11d988f02}\label{main_8c_ab16f55d54417647f44dca8b11d988f02} 
+\+\#define {\bfseries RED\+\_\+\+LED\+\_\+\+PIN}~GPIO\+\_\+\+PIN\+\_\+14
+\item 
+\Hypertarget{main_8c_a5a8a44baec34d5355cbfdb6d16786f84}\label{main_8c_a5a8a44baec34d5355cbfdb6d16786f84} 
+\+\#define {\bfseries BLUE\+\_\+\+LED\+\_\+\+PIN}~GPIO\+\_\+\+PIN\+\_\+15
+\item 
+\Hypertarget{main_8c_a663daa01e565aee93c6f20c5845b90b4}\label{main_8c_a663daa01e565aee93c6f20c5845b90b4} 
+\+\#define {\bfseries LED\+\_\+\+PORT}~GPIOD
+\item 
+\Hypertarget{main_8c_a34df6915e3013d6a0c74131d3946b659}\label{main_8c_a34df6915e3013d6a0c74131d3946b659} 
+\+\#define {\bfseries USER\+\_\+\+BUTTON\+\_\+\+PIN}~/\+\texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}blue button\texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}/\+       GPIO\+\_\+\+PIN\+\_\+0
+\item 
+\Hypertarget{main_8c_ac8ba909fc8614df64040d2e12c0780e4}\label{main_8c_ac8ba909fc8614df64040d2e12c0780e4} 
+\+\#define {\bfseries BUTTON\+\_\+\+PORT}~GPIOA
+\item 
+\Hypertarget{main_8c_a0b25f41ed7388e09dfa2df844e75f977}\label{main_8c_a0b25f41ed7388e09dfa2df844e75f977} 
+\+\#define {\bfseries MOTOR\+\_\+\+CONTROLLER}~htim9
+\item 
+\Hypertarget{main_8c_aa207b28106c699a9fdd622dfd17ea6ca}\label{main_8c_aa207b28106c699a9fdd622dfd17ea6ca} 
+\+\#define {\bfseries LIGHT\+\_\+\+SENSOR}~hadc1
+\item 
+\Hypertarget{main_8c_ae0e38c81d163b1017a5270824b99b7b2}\label{main_8c_ae0e38c81d163b1017a5270824b99b7b2} 
+\+\#define {\bfseries MOTOR\+\_\+\+CHANNEL}~TIM\+\_\+\+CHANNEL\+\_\+1
+\item 
+\+\#define \doxymbox{\hyperlink{main_8c_a6fc1f0e4977679a8ad5a787cb5e28ca9}{TURN\+\_\+\+ON}}(pin)
+\item 
+\+\#define \doxymbox{\hyperlink{main_8c_a7e1d55d93bea351d99240bd2c96fefe2}{TURN\+\_\+\+OFF}}(pin)
+\item 
+\+\#define \doxymbox{\hyperlink{main_8c_ae082e50dcabdb60a0a5fe6dc315be141}{CLEAR\+\_\+\+ALL\+\_\+\+LEDS}}()
+\item 
+\+\#define \doxymbox{\hyperlink{main_8c_a4e889291163fb27af19bbee28b8d904c}{SET\+\_\+\+MOTOR\+\_\+\+POSITION}}(p)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Enumerations}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{main_8c_a12ca3c5ef7a39ba95fe5adada9124a8f}\label{main_8c_a12ca3c5ef7a39ba95fe5adada9124a8f} 
+enum \doxymbox{\hyperlink{main_8c_a12ca3c5ef7a39ba95fe5adada9124a8f}{System\+State\+\_\+t}} \{ \newline
+{\bfseries INITIAL\+\_\+\+STATE}
+, {\bfseries AUTONOMOUS\+\_\+\+STATE}
+, {\bfseries MANUAL\+\_\+\+STATE}
+, {\bfseries SCENE\+\_\+\+STATE}
+, \newline
+{\bfseries ERROR\+\_\+\+STATE}
+ \}
+\begin{DoxyCompactList}\small\item\em Going through different states (5). \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{main_8c_a66659e630e88a836dc1ee1af938ab6b3}\label{main_8c_a66659e630e88a836dc1ee1af938ab6b3} 
+void {\bfseries Configure\+\_\+\+System\+\_\+\+Clock} (void)
+\begin{DoxyCompactList}\small\item\em Configures the system clocks for maximum performance. \end{DoxyCompactList}\item 
+\Hypertarget{main_8c_a55f19b6ea29baaec7cb46dfc8ac10371}\label{main_8c_a55f19b6ea29baaec7cb46dfc8ac10371} 
+void {\bfseries Initialize\+\_\+\+Status\+\_\+\+LEDs\+\_\+and\+\_\+\+Buttons} (void)
+\begin{DoxyCompactList}\small\item\em Initializes GPIO pins for the colours and the blue Button. \end{DoxyCompactList}\item 
+\Hypertarget{main_8c_aafd18d64c3332e08298c7db68f0c8046}\label{main_8c_aafd18d64c3332e08298c7db68f0c8046} 
+void {\bfseries Initialize\+\_\+\+Blind\+\_\+\+Motor\+\_\+\+Timer} (void)
+\begin{DoxyCompactList}\small\item\em Initializes Timer in PWM mode to control the Servo Motor. \end{DoxyCompactList}\item 
+\Hypertarget{main_8c_ad67be4b7434f40ac16e78713238de5ce}\label{main_8c_ad67be4b7434f40ac16e78713238de5ce} 
+void {\bfseries Initialize\+\_\+\+Light\+\_\+\+Sensing\+\_\+\+Hardware} (void)
+\begin{DoxyCompactList}\small\item\em Initializes ADC1 to read analog light levels from the LDR. \end{DoxyCompactList}\item 
+\Hypertarget{main_8c_a04f7d8b1a8668e07fcfbb158798d037f}\label{main_8c_a04f7d8b1a8668e07fcfbb158798d037f} 
+void {\bfseries Get\+\_\+\+Line\+\_\+\+From\+\_\+\+Terminal} (char \texorpdfstring{$\ast$}{*}buffer, int maximum\+Length)
+\item 
+int \doxymbox{\hyperlink{main_8c_a840291bc02cba5474a4cb46a9b9566fe}{main}} (void)
+\begin{DoxyCompactList}\small\item\em The application entry point, the program loop will run here and the states will be inputted in the terminal thanks to the serial. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{main_8c_a0cd91fd3a9608559c2a87a8ba6cba55f}{HAL\+\_\+\+GPIO\+\_\+\+EXTI\+\_\+\+Callback}} (uint16\+\_\+t GPIO\+\_\+\+Pin)
+\begin{DoxyCompactList}\small\item\em Callback for the blue user button to cycle through system modes. \end{DoxyCompactList}\item 
+\Hypertarget{main_8c_a17e9789a29a87d2df54f12b94dd1a0b6}\label{main_8c_a17e9789a29a87d2df54f12b94dd1a0b6} 
+void {\bfseries EXTI0\+\_\+\+IRQHandler} (void)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{main_8c_a1ad901b5519a92828c1b0707e27eb232}\label{main_8c_a1ad901b5519a92828c1b0707e27eb232} 
+float {\bfseries maximum\+Intensity\+Voltage} = 3.\+0f
+\item 
+\Hypertarget{main_8c_a078f2c6e09aca407540feefa96b592a5}\label{main_8c_a078f2c6e09aca407540feefa96b592a5} 
+float {\bfseries minimum\+Intensity\+Voltage} = 0.\+5f
+\item 
+\Hypertarget{main_8c_ac77c9c58c46cfa3d20d8fef725939335}\label{main_8c_ac77c9c58c46cfa3d20d8fef725939335} 
+float {\bfseries damping\+Seconds} = 1.\+0f
+\item 
+\Hypertarget{main_8c_aa525fadd591817434ceaaef88f2343ef}\label{main_8c_aa525fadd591817434ceaaef88f2343ef} 
+int {\bfseries user\+Scene\+Target\+Angle} = 90
+\item 
+\Hypertarget{main_8c_aa54e4d26aa2ba9ace704d4b398de7fd9}\label{main_8c_aa54e4d26aa2ba9ace704d4b398de7fd9} 
+int {\bfseries configuration\+Is\+Complete} = 0
+\item 
+\Hypertarget{main_8c_a28c9372eccce6acae40b769d6769b84a}\label{main_8c_a28c9372eccce6acae40b769d6769b84a} 
+float {\bfseries current\+Light\+Percentage} = 0.\+0f
+\item 
+\Hypertarget{main_8c_af375fc6a97e4783444b4b9e9e76fb583}\label{main_8c_af375fc6a97e4783444b4b9e9e76fb583} 
+float {\bfseries current\+Target\+Angle} = 0.\+0f
+\item 
+\Hypertarget{main_8c_aca5caf51f19ef4be0e5981e708ebf7f9}\label{main_8c_aca5caf51f19ef4be0e5981e708ebf7f9} 
+float {\bfseries current\+Actual\+Angle} = 0.\+0f
+\item 
+\Hypertarget{main_8c_a07c58cc3a1cff8d7ed4d7cc643869672}\label{main_8c_a07c58cc3a1cff8d7ed4d7cc643869672} 
+volatile \doxymbox{\hyperlink{main_8c_a12ca3c5ef7a39ba95fe5adada9124a8f}{System\+State\+\_\+t}} {\bfseries current\+State} = INITIAL\+\_\+\+STATE
+\item 
+\Hypertarget{main_8c_a563d6fea506612f0771b9fb81747b14b}\label{main_8c_a563d6fea506612f0771b9fb81747b14b} 
+TIM\+\_\+\+Handle\+Type\+Def {\bfseries MOTOR\+\_\+\+CONTROLLER}
+\item 
+\Hypertarget{main_8c_ac58dda313af6e4155ce276fabafcb6cd}\label{main_8c_ac58dda313af6e4155ce276fabafcb6cd} 
+ADC\+\_\+\+Handle\+Type\+Def {\bfseries LIGHT\+\_\+\+SENSOR}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+:\+An attempt of my blinds system 
+
+\begin{DoxyAuthor}{Author}
+:\+ Miriam Ahiaga Johnson 
+\end{DoxyAuthor}
+\begin{DoxyVersion}{Version}
+:\+ 10.\+0 
+\end{DoxyVersion}
+\begin{DoxyDate}{Date}
+:\+ 1st May 2026 
+\end{DoxyDate}
+\begin{DoxyAttention}{Attention}
+
+\end{DoxyAttention}
+Copyright (c) 2026 University of Staffordshire All rights reserved.
+
+This software is licensed under terms that can be found in the LICENSE file in the root directory of this software component. If no LICENSE file comes with this software, it is provided AS-\/\+IS.
+
+Hardware, Microcontrollers and Sensors (COMP50069) 
+
+\label{main_8c_doc-define-members}
+\Hypertarget{main_8c_doc-define-members}
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{main_8c_ae082e50dcabdb60a0a5fe6dc315be141}\index{main.c@{main.c}!CLEAR\_ALL\_LEDS@{CLEAR\_ALL\_LEDS}}
+\index{CLEAR\_ALL\_LEDS@{CLEAR\_ALL\_LEDS}!main.c@{main.c}}
+\doxysubsubsection{\texorpdfstring{CLEAR\_ALL\_LEDS}{CLEAR\_ALL\_LEDS}}
+{\footnotesize\ttfamily \label{main_8c_ae082e50dcabdb60a0a5fe6dc315be141} 
+\+\#define CLEAR\+\_\+\+ALL\+\_\+\+LEDS(\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+{\bfseries Value:\+}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{(LED\_PORT-\/>ODR\ \&=\ \string~(0xF\ <<\ 12))}
+
+\end{DoxyCode}
+\Hypertarget{main_8c_a4e889291163fb27af19bbee28b8d904c}\index{main.c@{main.c}!SET\_MOTOR\_POSITION@{SET\_MOTOR\_POSITION}}
+\index{SET\_MOTOR\_POSITION@{SET\_MOTOR\_POSITION}!main.c@{main.c}}
+\doxysubsubsection{\texorpdfstring{SET\_MOTOR\_POSITION}{SET\_MOTOR\_POSITION}}
+{\footnotesize\ttfamily \label{main_8c_a4e889291163fb27af19bbee28b8d904c} 
+\+\#define SET\+\_\+\+MOTOR\+\_\+\+POSITION(\begin{DoxyParamCaption}\item[{}]{p}{}\end{DoxyParamCaption})}
+
+{\bfseries Value:\+}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\_\_HAL\_TIM\_SET\_COMPARE(\&MOTOR\_CONTROLLER,\ MOTOR\_CHANNEL,\ (p))}
+
+\end{DoxyCode}
+\Hypertarget{main_8c_a7e1d55d93bea351d99240bd2c96fefe2}\index{main.c@{main.c}!TURN\_OFF@{TURN\_OFF}}
+\index{TURN\_OFF@{TURN\_OFF}!main.c@{main.c}}
+\doxysubsubsection{\texorpdfstring{TURN\_OFF}{TURN\_OFF}}
+{\footnotesize\ttfamily \label{main_8c_a7e1d55d93bea351d99240bd2c96fefe2} 
+\+\#define TURN\+\_\+\+OFF(\begin{DoxyParamCaption}\item[{}]{pin}{}\end{DoxyParamCaption})}
+
+{\bfseries Value:\+}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{(LED\_PORT-\/>ODR\ \&=\ \string~(pin))}
+
+\end{DoxyCode}
+\Hypertarget{main_8c_a6fc1f0e4977679a8ad5a787cb5e28ca9}\index{main.c@{main.c}!TURN\_ON@{TURN\_ON}}
+\index{TURN\_ON@{TURN\_ON}!main.c@{main.c}}
+\doxysubsubsection{\texorpdfstring{TURN\_ON}{TURN\_ON}}
+{\footnotesize\ttfamily \label{main_8c_a6fc1f0e4977679a8ad5a787cb5e28ca9} 
+\+\#define TURN\+\_\+\+ON(\begin{DoxyParamCaption}\item[{}]{pin}{}\end{DoxyParamCaption})}
+
+{\bfseries Value:\+}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{(LED\_PORT-\/>ODR\ |=\ (pin))}
+
+\end{DoxyCode}
+
+
+\label{main_8c_doc-func-members}
+\Hypertarget{main_8c_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{main_8c_a0cd91fd3a9608559c2a87a8ba6cba55f}\index{main.c@{main.c}!HAL\_GPIO\_EXTI\_Callback@{HAL\_GPIO\_EXTI\_Callback}}
+\index{HAL\_GPIO\_EXTI\_Callback@{HAL\_GPIO\_EXTI\_Callback}!main.c@{main.c}}
+\doxysubsubsection{\texorpdfstring{HAL\_GPIO\_EXTI\_Callback()}{HAL\_GPIO\_EXTI\_Callback()}}
+{\footnotesize\ttfamily \label{main_8c_a0cd91fd3a9608559c2a87a8ba6cba55f} 
+void HAL\+\_\+\+GPIO\+\_\+\+EXTI\+\_\+\+Callback (\begin{DoxyParamCaption}\item[{uint16\+\_\+t}]{GPIO\+\_\+\+Pin}{}\end{DoxyParamCaption})}
+
+
+
+Callback for the blue user button to cycle through system modes. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em GPIO\+\_\+\+Pin} & The pin that triggered the interrupt. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{main_8c_a840291bc02cba5474a4cb46a9b9566fe}\index{main.c@{main.c}!main@{main}}
+\index{main@{main}!main.c@{main.c}}
+\doxysubsubsection{\texorpdfstring{main()}{main()}}
+{\footnotesize\ttfamily \label{main_8c_a840291bc02cba5474a4cb46a9b9566fe} 
+int main (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+The application entry point, the program loop will run here and the states will be inputted in the terminal thanks to the serial. 
+
+
+\begin{DoxyRetVals}{Return values}
+{\em int} & \\
+\hline
+\end{DoxyRetVals}
